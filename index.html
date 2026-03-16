@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASSETTE — Local Music Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">◼</span>
+        CASSETTE
+        <span class="logo-sub">// MUSIC PLAYER</span>
+      </div>
+      <div class="storage-info">
+        <span id="storageUsed">0 KB</span>
+        <span class="storage-bar-wrap"><span id="storageBar" class="storage-bar"></span></span>
+        <span class="storage-label">INDEXED DB</span>
+      </div>
+    </header>
+
+    <div class="main-layout">
+
+      <!-- NOW PLAYING -->
+      <section class="now-playing">
+        <div class="tape-reel-wrap">
+          <div class="tape-reel left" id="reelLeft">
+            <div class="reel-inner"></div>
+          </div>
+          <div class="tape-window">
+            <div class="tape-line" id="tapeLine"></div>
+          </div>
+          <div class="tape-reel right" id="reelRight">
+            <div class="reel-inner"></div>
+          </div>
+        </div>
+
+        <div class="track-info">
+          <div class="track-name" id="trackName">NO TRACK LOADED</div>
+          <div class="track-meta" id="trackMeta">——</div>
+        </div>
+
+        <div class="progress-wrap">
+          <span class="time" id="timeCurrent">0:00</span>
+          <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-thumb" id="progressThumb"></div>
+          </div>
+          <span class="time" id="timeDuration">0:00</span>
+        </div>
+
+        <div class="controls">
+          <button class="ctrl-btn" id="btnShuffle" title="Shuffle">⇄</button>
+          <button class="ctrl-btn" id="btnPrev" title="Prev">⏮</button>
+          <button class="ctrl-btn play-btn" id="btnPlay" title="Play/Pause">▶</button>
+          <button class="ctrl-btn" id="btnNext" title="Next">⏭</button>
+          <button class="ctrl-btn" id="btnRepeat" title="Repeat">↻</button>
+        </div>
+
+        <div class="volume-row">
+          <span class="vol-label">VOL</span>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.8" />
+          <span class="vol-value" id="volValue">80</span>
+        </div>
+      </section>
+
+      <!-- PLAYLIST -->
+      <section class="playlist-section">
+        <div class="playlist-header">
+          <span class="pl-title">PLAYLIST <span id="trackCount" class="track-count">0 TRACKS</span></span>
+          <div class="pl-actions">
+            <label class="add-btn" for="fileInput">+ ADD</label>
+            <input type="file" id="fileInput" accept="audio/*" multiple hidden />
+            <button class="clear-btn" id="btnClearAll">CLEAR</button>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="SEARCH TRACKS..." autocomplete="off" />
+        </div>
+
+        <ul class="playlist" id="playlist">
+          <li class="pl-empty" id="plEmpty">
+            <span>DROP AUDIO FILES HERE<br/>or click + ADD</span>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="drop-overlay" id="dropOverlay">
+    <div class="drop-message">DROP AUDIO FILES</div>
+  </div>
+
+  <script src="player.js"></script>
+</body>
+</html>
